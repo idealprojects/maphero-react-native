@@ -1,5 +1,12 @@
 # MapHero React Native changelog
 
+## MapHero 1.1.1
+
+- Package metadata only: npm now links to this repository
+  (`idealprojects/maphero-react-native`), its issues and the MapHero docs. 1.1.0 was published
+  with the upstream `maplibre/maplibre-react-native` repository, homepage and issues links.
+  No code changes.
+
 ## MapHero 1.1.0
 
 - The API key set with `MapHero.setAccessToken` is sent as `X-API-Key` on every map request, on both
