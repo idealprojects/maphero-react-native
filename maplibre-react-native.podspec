@@ -29,11 +29,11 @@ end
 def $MLRN.post_install(installer)
   spm_spec = {
     # The MapHero iOS SDK. From 1.3.3, MHSettings.apiKey (what setAccessToken sets) is sent as
-    # X-API-Key on every request the map makes.
+    # X-API-Key on every request the map makes; from 1.4.0, MHLiveTracking draws Live Tracking sources.
     url: "https://github.com/idealprojects/maphero-ios",
     requirement: {
       kind: "exactVersion",
-      version: "1.3.3"
+      version: "1.4.0"
     },
     product_name: "MapHero"
   }

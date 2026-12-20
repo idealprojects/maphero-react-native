@@ -8,14 +8,6 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
-$MLRN_SPM_Spec = {
-  url: "https://github.com/maplibre/maplibre-gl-native-distribution",
-  requirement: {
-    kind: "upToNextMajorVersion",
-    minimumVersion: "6.5.4"
-  },
-  product_name: "MapLibre"
-}
 
 # We ingore warning except for MLRN
 INHIBIT_WARNING_BY_DEFAULT = true

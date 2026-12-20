@@ -135,6 +135,7 @@
 			name = MapLibreReactNativeExample;
 			packageProductDependencies = (
 				1DC0AFC12BE58DCE00FBCA80 /* MapLibre */,
+				6C175041BECFCCCC12DB1974 /* MapHero */,
 			);
 			productName = MapLibreReactNativeExample;
 			productReference = 13B07F961A680F5B00A75B9A /* MapLibreReactNativeExample.app */;
@@ -160,6 +161,7 @@
 			mainGroup = 83CBB9F61A601CBA00E9B192;
 			packageReferences = (
 				DB11E3B9346BB8DFEB4101D5 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
+				86AE7F63E28FEBCC07503466 /* XCRemoteSwiftPackageReference "maphero-ios" */,
 			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
@@ -506,6 +508,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		86AE7F63E28FEBCC07503466 /* XCRemoteSwiftPackageReference "maphero-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/idealprojects/maphero-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 1.4.0;
+			};
+		};
 		DB11E3B9346BB8DFEB4101D5 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maplibre/maplibre-gl-native-distribution";
@@ -521,6 +531,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DB11E3B9346BB8DFEB4101D5 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */;
 			productName = MapLibre;
+		};
+		6C175041BECFCCCC12DB1974 /* MapHero */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 86AE7F63E28FEBCC07503466 /* XCRemoteSwiftPackageReference "maphero-ios" */;
+			productName = MapHero;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

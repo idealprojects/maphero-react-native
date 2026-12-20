@@ -13,6 +13,10 @@
 
 - (void)setLoggingLevel:(nonnull NSString*) logLevel;
 
+/// A Live Tracking project a map could not read, as the `LiveTrackingError` event. Dropped when
+/// nothing in JS is listening.
++ (void)sendLiveTrackingError:(nonnull NSDictionary *)body;
+
 @end
 
 #endif /* MLRNLogging_h */

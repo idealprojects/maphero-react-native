@@ -12,7 +12,7 @@ Add the following to your `ios/Podfile`:
   end
 ```
 
-Running `pod install` adds version `1.3.3` of the MapHero iOS SDK
+Running `pod install` adds version `1.4.0` of the MapHero iOS SDK
 (`https://github.com/idealprojects/maphero-ios`) as a Swift package.
 
 ```sh
@@ -43,7 +43,7 @@ $MLRN_SPM_Spec = {
   url: "https://github.com/idealprojects/maphero-ios",
   requirement: {
     kind: "exactVersion",
-    version: "1.3.3"
+    version: "1.4.0"
   },
   product_name: "MapHero"
 }

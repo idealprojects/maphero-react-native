@@ -18,8 +18,8 @@ Set your API key once and the SDK authenticates every request the map makes.
 | | |
 |---|---|
 | React Native | 0.60 or later |
-| Android | 6.0 (API 23) or later — `io.maphero:android-sdk` 1.3.0 |
-| iOS | 12 or later — MapHero iOS SDK 1.3.3 (Swift package) |
+| Android | 6.0 (API 23) or later — `io.maphero:android-sdk` 1.4.0 |
+| iOS | 12 or later — MapHero iOS SDK 1.4.0 (Swift package) |
 | Key | A publishable `mh_pk_…` key from the [MapHero Console](https://developer.maphero.io) |
 
 ## Installation

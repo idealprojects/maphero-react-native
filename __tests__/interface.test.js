@@ -75,6 +75,7 @@ describe("Public Interface", () => {
 
       // methods
       "setAccessToken",
+      "setLiveTracking",
       "getAccessToken",
       "setConnected",
       "requestAndroidLocationPermissions",

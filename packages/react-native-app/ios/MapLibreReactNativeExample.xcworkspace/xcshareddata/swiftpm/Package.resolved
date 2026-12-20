@@ -1,6 +1,15 @@
 {
-  "originHash" : "b440cbd994821d1c59ef3fae39cdd359458004248a336c94f8a8b08f5fed3877",
+  "originHash" : "e95a3cc5759ed9aae089fe31fe93edf9e341b209b50da163db431d5cf8aca4fd",
   "pins" : [
+    {
+      "identity" : "maphero-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/idealprojects/maphero-ios",
+      "state" : {
+        "revision" : "e7e30490baf29c5bc5a7d80ea490eff2aa57a6f1",
+        "version" : "1.4.0"
+      }
+    },
     {
       "identity" : "maplibre-gl-native-distribution",
       "kind" : "remoteSourceControl",

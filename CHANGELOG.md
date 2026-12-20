@@ -1,5 +1,13 @@
 # MapHero React Native changelog
 
+## MapHero 1.2.0
+
+- Live Tracking. A style can declare `{"type": "live", "project": "<project id>"}` as a source; the map
+  fills it with the project's positions and keeps them moving, and any layer can draw it.
+  `MapHero.setLiveTracking({ token, apiUrl, onError })` passes a viewing token (`mh_lv_...`) and an
+  error callback to the native SDK; without a token the API key from `setAccessToken` is used.
+- `io.maphero:android-sdk` 1.3.0 → 1.4.0 and `maphero-ios` 1.3.3 → 1.4.0.
+
 ## MapHero 1.1.1
 
 - Package metadata only: npm now links to this repository

@@ -6,6 +6,9 @@
 @property (nonatomic) BOOL hasListeners;
 @end
 
+// The instance JS listens on, for events sent from other modules (Live Tracking errors).
+static __weak MLRNLogging *gObservedLogging = nil;
+
 @implementation MLRNLogging
 
 + (id)allocWithZone:(NSZone *)zone {
@@ -19,6 +22,7 @@
 
 -(id)init {
     if ( self = [super init] ) {
+        gObservedLogging = self;
         self.loggingConfiguration = [MHLoggingConfiguration sharedConfiguration];
         [self.loggingConfiguration  setLoggingLevel:MHLoggingLevelWarning];
         __weak typeof(self) weakSelf = self;
@@ -38,7 +42,7 @@ RCT_EXPORT_MODULE();
 
 - (NSArray<NSString *> *)supportedEvents
 {
-  return @[@"LogEvent"];
+  return @[@"LogEvent", @"LiveTrackingError"];
 }
 
 - (void)startObserving
@@ -51,6 +55,14 @@ RCT_EXPORT_MODULE();
 {
     [super stopObserving];
     self.hasListeners = false;
+}
+
++ (void)sendLiveTrackingError:(NSDictionary *)body
+{
+    MLRNLogging *logging = gObservedLogging;
+    if (logging.hasListeners) {
+        [logging sendEventWithName:@"LiveTrackingError" body:body];
+    }
 }
 
 - (void)sendLogWithLevel:(MHLoggingLevel)loggingLevel filePath:(NSString*)filePath line:(NSUInteger)line message:(NSString*)message

@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.util.Log;
 
 import com.facebook.react.bridge.Promise;
+import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
@@ -286,6 +287,34 @@ public class MHRNModule extends ReactContextBaseJavaModule {
                 }
             }
         });
+    }
+
+    /**
+     * Live Tracking settings of the native SDK (org.maphero.android.live.LiveTracking, 1.4.0+).
+     * Called directly, not by reflection: R8 renames or removes classes that are only reached by name,
+     * so a reflective call found nothing in a minified release build and Live Tracking drew nothing.
+     */
+    @ReactMethod
+    public void setLiveTracking(final ReadableMap options) {
+        final String token = options.hasKey("token") && !options.isNull("token") ? options.getString("token") : null;
+        final String apiUrl = options.hasKey("apiUrl") && !options.isNull("apiUrl") ? options.getString("apiUrl") : null;
+        org.maphero.android.live.LiveTracking.setApiUrl(apiUrl);
+        org.maphero.android.live.LiveTracking.setViewingToken(token);
+        // A project the map cannot read goes to JS as the LiveTrackingError event. The SDK calls its
+        // listener on the main thread.
+        org.maphero.android.live.LiveTracking.ErrorListener listener = null;
+        if (options.hasKey("reportErrors") && options.getBoolean("reportErrors")) {
+            listener = (project, status, message) -> {
+                com.facebook.react.bridge.WritableMap event = com.facebook.react.bridge.Arguments.createMap();
+                event.putString("project", project);
+                event.putInt("status", status);
+                event.putString("message", message);
+                mReactContext
+                        .getJSModule(com.facebook.react.modules.core.DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+                        .emit("LiveTrackingError", event);
+            };
+        }
+        org.maphero.android.live.LiveTracking.setErrorListener(listener);
     }
 
     @ReactMethod

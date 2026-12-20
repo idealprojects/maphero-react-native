@@ -1,4 +1,5 @@
 #import "MLRNModule.h"
+#import "MLRNLogging.h"
 #import "MLRNEventTypes.h"
 #import "MLRNOfflineModule.h"
 #import "CameraMode.h"
@@ -236,6 +237,37 @@ RCT_EXPORT_METHOD(setAccessToken:(NSString *)accessToken)
     if (accessToken.length > 0) {
       [MHSettings setApiKey:accessToken];
     }
+}
+
+// Live Tracking settings of the native SDK (MHLiveTracking, MapHero iOS 1.4.0+), looked up at run time
+// so this module still builds against a framework without it, where it is a no-op.
+RCT_EXPORT_METHOD(setLiveTracking:(NSDictionary *)options)
+{
+    Class liveTracking = NSClassFromString(@"MHLiveTracking");
+    if (!liveTracking) {
+        return;
+    }
+    id token = options[@"token"];
+    id apiUrl = options[@"apiUrl"];
+    NSURL *url = [apiUrl isKindOfClass:NSString.class] ? [NSURL URLWithString:apiUrl] : nil;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+    [liveTracking performSelector:NSSelectorFromString(@"setApiURL:") withObject:url];
+    [liveTracking performSelector:NSSelectorFromString(@"setViewingToken:")
+                       withObject:[token isKindOfClass:NSString.class] ? token : nil];
+    // A project the map cannot read goes to JS as the LiveTrackingError event (MLRNLogging's emitter).
+    id handler = nil;
+    if ([options[@"reportErrors"] boolValue]) {
+        handler = [^(NSString *project, NSInteger status, NSString *message) {
+            [MLRNLogging sendLiveTrackingError:@{
+                @"project": project ?: @"",
+                @"status": @(status),
+                @"message": message ?: @"",
+            }];
+        } copy];
+    }
+    [liveTracking performSelector:NSSelectorFromString(@"setErrorHandler:") withObject:handler];
+#pragma clang diagnostic pop
 }
 
 RCT_EXPORT_METHOD(addCustomHeader:(NSString *)headerName forHeaderValue:(NSString *) headerValue)
